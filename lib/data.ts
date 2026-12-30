@@ -89,6 +89,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "theqa",
+    title: "Theqa — Home-Cleaning Booking with Supervisor-Approved Proof",
+    category: "Full-Stack Web & Mobile · Two-sided Platform",
+    summary: "An Arabic-first booking platform for vetted home-cleaning teams in Greater Cairo. The price is calculated live before you confirm, the team photographs every room before and after, and the team cannot leave until a supervisor reviews the photos and approves. One Supabase backend serves the customer website, the admin dashboard and a three-role mobile app.",
+    details: [
+      "Clients never update an order: every status change goes through one SECURITY DEFINER function that checks the caller's role and each step's guard (a photo per room, team eligibility, deadlines) and logs the change, in one transaction.",
+      "Live capacity per slot from the database, with date-level locking so two customers can never book the same team; supervisors assign free teams sorted by rating.",
+      "Expo team app with camera capture, an offline upload queue and push notifications; customers follow a realtime timeline and confirm with a 4-axis rating that raises alerts for honesty issues and falling scores.",
+      "Paymob test-mode checkout from an Edge Function, an HMAC-SHA512 verified idempotent webhook and automatic refunds; cleaner recruitment with private document uploads, interviews and scoring.",
+      "Next.js 16 with Cache Components and an English locale; 97 core unit tests at 100% line coverage, 142 pgTAP database tests and a Playwright journey from booking to approval.",
+    ],
+    tags: ["Next.js", "React Native / Expo", "TypeScript", "Supabase", "Realtime", "Paymob", "Arabic RTL"],
+    gradient: "from-orange-700/40 via-amber-900/20 to-transparent",
+    image: "/projects/theqa.jpg",
+    repo: "https://github.com/AbanoubRashad/theqa",
+  },
+  {
     id: "sekka",
     title: "Sekka — Food Delivery Platform, Four Roles Synced Live",
     category: "Full-Stack Real-time Web App",
@@ -123,6 +140,38 @@ export const projects: Project[] = [
     image: "/projects/nabd.jpg",
     demo: "https://nabd-iot.vercel.app",
     repo: "https://github.com/AbanoubRashad/nabd",
+  },
+  {
+    id: "wasla",
+    title: "Wasla Charge — Live EV Charger Map from Drivers' Check-ins",
+    category: "Mobile App · Crowd-sourced Real-time Data",
+    summary: "Every public EV charger around 6th of October, Sheikh Zayed and the Cairo–Alexandria Desert Road on one map, showing whether each plug is working right now, based on other drivers' check-ins, with alerts when a charger you're watching comes back.",
+    details: [
+      "Per-plug status rules in shared TypeScript mirrored in SQL: check-ins count only within 200 m (checked on the server), one per plug every 10 minutes, fade after an hour, and disagreements resolve by reporter reputation.",
+      "Supabase Postgres with PostGIS for nearby search, Row Level Security, and a Realtime broadcast to everyone viewing a station the moment a check-in lands.",
+      "An Edge Function pushes Expo notifications to drivers whose 3-hour watch the new report satisfies; a live trip view with routing and Google Maps hand-off.",
+      "Expo (React Native) app with phone sign-in, points and levels; a Next.js admin panel for stations, a review queue and CSV import; SQL tests run on PGlite + PostGIS with no Docker.",
+    ],
+    tags: ["React Native / Expo", "Next.js", "Supabase", "PostGIS", "Realtime", "Push notifications", "Arabic RTL"],
+    gradient: "from-cyan-500/40 via-slate-900/20 to-transparent",
+    image: "/projects/wasla.jpg",
+    repo: "https://github.com/AbanoubRashad/wasla",
+  },
+  {
+    id: "gameya",
+    title: "Gameya — Digital Egyptian Money Circle",
+    category: "Full-Stack FinTech Web App",
+    summary: "A digital version of the Egyptian money circle (جمعية): pick the payout amount, the duration and the month you get paid. Early turns pay a small fee, late turns get a discount, and a reserve fund guarantees every payout even when someone pays late. A demo: payments and ID checks are mocked.",
+    details: [
+      "One pure fee engine at 100% test coverage drives the calculator, the join wizard, matching, the contract PDF and the seed, so the numbers can never disagree.",
+      "A 7-step join wizard with its state in the URL, phone + OTP sign-in that keeps earlier choices, and matching into the nearest forming circle inside a serializable transaction.",
+      "A daily idempotent job runs reminders, card auto-charge, late marking, reserve cover and payouts; a fake-clock test plays a full 10-month circle with two defaulters and checks every payout and the reserve ledger.",
+      "Next.js with next-intl (Arabic first, English at /en), Prisma + PostgreSQL with money as integer piasters, an admin panel to simulate defaults, PWA, SEO and axe accessibility checks in Playwright.",
+    ],
+    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Auth.js", "Arabic RTL"],
+    gradient: "from-orange-800/40 via-teal-900/20 to-transparent",
+    image: "/projects/gameya.jpg",
+    repo: "https://github.com/AbanoubRashad/gameya",
   },
   {
     id: "basma-clinic",
@@ -174,6 +223,7 @@ export const projects: Project[] = [
     gradient: "from-indigo-600/40 via-violet-900/20 to-transparent",
     image: "/projects/teacher.jpg",
     demo: "https://teacher-platform-lac.vercel.app",
+    repo: "https://github.com/AbanoubRashad/teacher-platform",
   },
   {
     id: "manhal",
