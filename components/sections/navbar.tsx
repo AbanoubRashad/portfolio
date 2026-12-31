@@ -1,7 +1,6 @@
 "use client";
 import { useContent } from "@/components/content-provider";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/data";
 import { Button } from "@/components/ui/button";
@@ -84,13 +83,8 @@ export function Navbar() {
       </nav>
 
       {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-b border-slate-800 bg-ink/95 backdrop-blur-xl lg:hidden"
+      {open && (
+          <div className="anim-fade-in overflow-hidden border-b border-slate-800 bg-ink/95 backdrop-blur-xl lg:hidden"
           >
             <div className="container flex flex-col gap-1 py-4">
               {navLinks.map((l) => (
@@ -107,9 +101,8 @@ export function Navbar() {
                 </Button>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </header>
   );
 }

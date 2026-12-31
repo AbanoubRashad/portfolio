@@ -1,7 +1,6 @@
 "use client";
 import { useContent } from "@/components/content-provider";
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Plus } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -12,8 +11,7 @@ import { ProjectModal } from "./project-modal";
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   return (
-    <motion.article whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 300, damping: 22 }}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-md transition-colors hover:border-accent/50">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-accent/50">
       <button onClick={onOpen} className={`relative h-44 w-full bg-gradient-to-br ${project.gradient} bg-slate-900 text-left`} aria-label={`Open ${project.title}`}>
         {project.image ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -37,7 +35,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           {project.repo && <a href={project.repo} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-slate-400 hover:text-white"><GithubIcon className="h-4 w-4" /> Code</a>}
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 

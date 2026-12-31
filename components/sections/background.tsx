@@ -1,7 +1,6 @@
 "use client";
 import { useContent } from "@/components/content-provider";
 import * as Tabs from "@radix-ui/react-tabs";
-import { motion } from "framer-motion";
 import { Award, Code2, Cpu, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -43,10 +42,10 @@ export function Background() {
                   <p className="mb-6 max-w-2xl text-slate-400">{c.note}</p>
                   <div className="flex flex-wrap gap-3">
                     {c.items.map((item, i) => (
-                      <motion.span key={item} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.04 }}
-                        className="rounded-xl border border-slate-700 bg-slate-800/50 px-4 py-2 text-sm text-slate-200 transition hover:border-teal/60 hover:text-white hover:shadow-[0_0_20px_-6px_rgba(16,185,129,.6)]">
+                      <span key={item} style={{ animationDelay: `${i * 0.04}s` }}
+                        className="anim-pop-in rounded-xl border border-slate-700 bg-slate-800/50 px-4 py-2 text-sm text-slate-200 transition hover:border-teal/60 hover:text-white hover:shadow-[0_0_20px_-6px_rgba(16,185,129,.6)]">
                         {item}
-                      </motion.span>
+                      </span>
                     ))}
                   </div>
                 </Card>

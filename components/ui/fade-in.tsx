@@ -1,15 +1,22 @@
 "use client";
-import { motion, type HTMLMotionProps } from "framer-motion";
+import { useEffect, useRef, type HTMLAttributes } from "react";
 
-/** Fades + slides children in once when scrolled into view. */
-export function FadeIn({ delay = 0, y = 24, ...props }: HTMLMotionProps<"div"> & { delay?: number; y?: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
-      {...props}
-    />
-  );
+/** Fades + slides children in once when scrolled into view (CSS transition, see .reveal in globals.css). */
+export function FadeIn({ delay = 0, className = "", style, ...props }: HTMLAttributes<HTMLDivElement> & { delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.classList.add("is-visible");
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -80px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}s`, ...style }} {...props} />;
 }
