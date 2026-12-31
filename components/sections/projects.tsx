@@ -17,7 +17,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
       <button onClick={onOpen} className={`relative h-44 w-full bg-gradient-to-br ${project.gradient} bg-slate-900 text-left`} aria-label={`Open ${project.title}`}>
         {project.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={project.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80 transition group-hover:opacity-100" />
+          <img src={project.image} alt="" loading="lazy" decoding="async" width={1280} height={800} className="absolute inset-0 h-full w-full object-cover opacity-80 transition group-hover:opacity-100" />
         ) : (
           <div className="absolute inset-0 bg-grid opacity-40" />
         )}
